@@ -13,7 +13,8 @@ PHONE_LOCAL = "083 798 2734"
 PHONE_INTL = "+27837982734"
 WA = "https://wa.me/27837982734"
 FB = "https://www.facebook.com/profile.php?id=61595805510704"
-MAPS = "https://www.google.com/maps/search/?api=1&query=" + quote("De Wagendrift Boerdery, Groblersdal, South Africa")
+LAT, LNG = -25.388250, 29.390676  # from the directions QR code on the opening invitation
+MAPS = f"https://www.google.com/maps/search/?api=1&query={LAT}%2C{LNG}"
 CREDIT = "https://obsidianstudiodesigns.co.za/"
 ISO = "2026-11-13"
 GREEN = "#14291c"
@@ -278,11 +279,39 @@ def gallery_ld():
                 "address": {"@type": "PostalAddress", "streetAddress": "De Wagendrift Boerdery", "addressLocality": "Groblersdal", "addressCountry": "ZA"},
                 "areaServed": "Loskop Valley",
                 "knowsLanguage": ["en", "af"],
+                "geo": {"@type": "GeoCoordinates", "latitude": LAT, "longitude": LNG},
+                "hasMap": MAPS,
                 "sameAs": [FB],
             },
+            opening_event(),
             {"@type": "WebSite", "@id": BASE + "#website", "url": BASE, "name": NAME, "inLanguage": ["en-ZA", "af-ZA"], "publisher": {"@id": BASE + "#gallery"}},
         ],
     }
+
+
+def opening_event():
+    return {
+        "@type": "Event",
+        "@id": BASE + "#opening",
+        "name": t("Official opening of Aloe House Art Gallery", "Amptelike opening van Aloe House Art Gallery"),
+        "description": t("Celebrate the official opening of Aloe House Art Gallery with Lizette Nel and Jeanne H Barnes. Please RSVP by 1 December 2026.",
+                         "Kom vier die amptelike opening van Aloe House Art Gallery saam met Lizette Nel en Jeanne H Barnes. RSVP asseblief teen 1 Desember 2026."),
+        "startDate": "2026-12-05T16:00:00+02:00",
+        "endDate": "2026-12-05T21:00:00+02:00",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "image": [BASE + "assets/img/photos/opening-invitation.webp"],
+        "location": {"@type": "Place", "name": "De Wagendrift Boerdery",
+                     "address": {"@type": "PostalAddress", "streetAddress": "De Wagendrift Boerdery", "addressLocality": "Groblersdal", "addressCountry": "ZA"},
+                     "geo": {"@type": "GeoCoordinates", "latitude": LAT, "longitude": LNG}},
+        "organizer": {"@id": BASE + "#gallery"},
+        "performer": [{"@type": "Person", "name": "Lizette Nel"}, {"@type": "Person", "name": "Jeanne H Barnes"}],
+        "inLanguage": t("en-ZA", "af-ZA"),
+    }
+
+
+RSVP_MSG = ("Hello Aloe House, I would like to RSVP for the official opening on Saturday 5 December 2026.\nName:\nNumber of guests:",
+            "Hallo Aloe House, ek wil graag RSVP vir die amptelike opening op Saterdag 5 Desember 2026.\nNaam:\nAantal gaste:")
 
 
 # Pages ----------------------------------------------------------------------------------------
@@ -295,8 +324,8 @@ def page_home(path):
     )
     h = head(path,
              t(f"{NAME} | Original Art in the Loskop Valley, Groblersdal", f"{NAME} | Oorspronklike kuns in die Loskopvallei, Groblersdal"),
-             t("Original art by Lizette Nel and Jeanne H Barnes at De Wagendrift Boerdery in the Loskop Valley near Groblersdal. Where nature meets art. Opening soon.",
-               "Oorspronklike kuns deur Lizette Nel en Jeanne H Barnes by De Wagendrift Boerdery in die Loskopvallei naby Groblersdal. Waar natuur en kuns ontmoet. Binnekort oop."),
+             t("Original art by Lizette Nel and Jeanne H Barnes at De Wagendrift Boerdery in the Loskop Valley near Groblersdal. Where nature meets art. Official opening Saturday 5 December 2026.",
+               "Oorspronklike kuns deur Lizette Nel en Jeanne H Barnes by De Wagendrift Boerdery in die Loskopvallei naby Groblersdal. Waar natuur en kuns ontmoet. Amptelike opening Saterdag 5 Desember 2026."),
              extra=preload, ld=gallery_ld())
     hang = ""
     for w in (w for w in WORKS if w.get("wall")):
@@ -322,7 +351,7 @@ def page_home(path):
     <figcaption>{label(p)}</figcaption>
   </figure>
   <div class="hero__copy">
-    <p class="hero__kicker">{t("Opening soon at De Wagendrift Boerdery", "Binnekort oop by De Wagendrift Boerdery")}</p>
+    <p class="hero__kicker"><a href="#opening" data-until="2026-12-05T21:00:00+02:00">{t("Official opening: Saturday 5 December 2026", "Amptelike opening: Saterdag 5 Desember 2026")}</a><span data-after="2026-12-05T21:00:00+02:00" hidden>{t("At De Wagendrift Boerdery, Loskop Valley", "By De Wagendrift Boerdery, Loskopvallei")}</span></p>
     <h1 id="hero-title">{t("Where nature meets art", "Waar natuur en kuns ontmoet")}</h1>
     <p class="hero__sub">{t("Original art and local talent in the heart of the Loskop Valley.", "Oorspronklike kuns en plaaslike talent in die hartjie van die Loskopvallei.")}</p>
     <div class="cta-row">
@@ -390,13 +419,26 @@ def page_home(path):
   </div>
 </section>
 
-<section class="exhibit" aria-labelledby="exhibit-title">
-  <img class="exhibit__img" src="{R}assets/img/photos/farm-aloes-1448.webp" srcset="{R}assets/img/photos/farm-aloes-900.webp 900w, {R}assets/img/photos/farm-aloes-1448.webp 1448w" sizes="100vw" alt="{t("Tall aloes in flower on a red earth bank in the bushveld, under a blue sky.", "Hoë aalwyne in blom op &rsquo;n rooigrondwal in die bosveld, onder &rsquo;n blou lug.")}" width="1448" height="1086" loading="lazy">
-  <div class="exhibit__copy">
-    <p class="exhibit__when">November 2026</p>
-    <h2 id="exhibit-title">{t("See both artists at the Kranspoort Kunsuitstalling", "Sien albei kunstenaars by die Kranspoort Kunsuitstalling")}</h2>
-    <a class="btn" href="{wa(t("Hello Aloe House, please send me the details of the Kranspoort Kunsuitstalling.", "Hallo Aloe House, stuur asseblief vir my die besonderhede van die Kranspoort Kunsuitstalling."))}" target="_blank" rel="noopener">{t("Ask about the exhibition", "Vra oor die uitstalling")}</a>
+<section class="opening" id="opening" aria-labelledby="opening-title" data-until="2026-12-05T21:00:00+02:00">
+  <div class="opening__copy">
+    <p class="opening__when">{t("Saturday 5 December 2026", "Saterdag 5 Desember 2026")}</p>
+    <h2 id="opening-title">{t("You&rsquo;re invited to the official opening", "U is hartlik uitgenooi na die amptelike opening")}</h2>
+    <p>{t("Celebrate with us at a place where art, creativity and inspiration come together, and meet the artists, Lizette Nel and Jeanne H Barnes.",
+          "Kom vier saam met ons in &rsquo;n ruimte waar kuns, kreatiwiteit en inspirasie saamkom, en ontmoet die kunstenaars, Lizette Nel en Jeanne H Barnes.")}</p>
+    <dl class="opening__facts">
+      <div><dt>{t("Time", "Tyd")}</dt><dd>16:00 {t("to", "tot")} 21:00</dd></div>
+      <div><dt>{t("Where", "Waar")}</dt><dd>De Wagendrift Boerdery, {t("Loskop Dam, Groblersdal", "Loskopdam, Groblersdal")}</dd></div>
+      <div><dt>RSVP</dt><dd>{t("By 1 December 2026", "Teen 1 Desember 2026")}</dd></div>
+    </dl>
+    <div class="cta-row">
+      <a class="btn" href="{wa(t(*RSVP_MSG))}" target="_blank" rel="noopener">{icon("whatsapp-logo")}{t("RSVP on WhatsApp", "RSVP op WhatsApp")}</a>
+      <a class="btn btn--ghost" href="{MAPS}" target="_blank" rel="noopener">{icon("navigation-arrow")}{t("Get directions", "Kry aanwysings")}</a>
+    </div>
+    <p class="opening__more"><a class="link" href="{R}opening.ics" download>{t("Add to my calendar", "Voeg by my kalender")}</a></p>
   </div>
+  <a class="opening__card" href="{R}assets/img/photos/opening-invitation.webp" target="_blank" rel="noopener" aria-label="{t("Open the invitation", "Maak die uitnodiging oop")}">
+    <span class="frame f-gilt"><img src="{R}assets/img/photos/opening-invitation-600.webp" srcset="{R}assets/img/photos/opening-invitation-600.webp 600w, {R}assets/img/photos/opening-invitation.webp 952w" sizes="(max-width: 1023px) 80vw, 30vw" alt="{t("Invitation to the official opening of The Aloe House Art Gallery on Saturday 5 December 2026, 16:00 to 21:00, RSVP by 1 December 2026, with Lizette Nel and Jeanne H. Barnes.", "Uitnodiging na die amptelike opening van The Aloe House Art Gallery op Saterdag 5 Desember 2026, 16:00 tot 21:00, RSVP teen 1 Desember 2026, met Lizette Nel en Jeanne H. Barnes.")}" width="952" height="1280" loading="lazy"></span>
+  </a>
 </section>
 
 <section class="visit-band" aria-labelledby="visit-title">
@@ -532,10 +574,10 @@ def page_artist(path):
   <h2 id="works-title">{t("On the wall", "Aan die muur")}</h2>
   <div class="bio-works__grid">{hung}</div>
 </section>
-<section class="exhibit-note">
-  <h2>Kranspoort Kunsuitstalling, November 2026</h2>
-  <p>{t(f"Come and discover {first}&rsquo;s work in person at the exhibition.", f"Kom ontdek {first} se werk self by die uitstalling.")}</p>
-  <a class="link" href="{wa(t("Hello Aloe House, please send me the details of the Kranspoort Kunsuitstalling.", "Hallo Aloe House, stuur asseblief vir my die besonderhede van die Kranspoort Kunsuitstalling."))}" target="_blank" rel="noopener">{t("Ask about the exhibition", "Vra oor die uitstalling")}</a>
+<section class="exhibit-note" data-until="2026-12-05T21:00:00+02:00">
+  <h2>{t(f"Meet {first} at the official opening", f"Ontmoet {first} by die amptelike opening")}</h2>
+  <p>{t("Saturday 5 December 2026, 16:00 to 21:00, at De Wagendrift Boerdery. Please RSVP by 1 December.", "Saterdag 5 Desember 2026, 16:00 tot 21:00, by De Wagendrift Boerdery. RSVP asseblief teen 1 Desember.")}</p>
+  <a class="link" href="{wa(t(*RSVP_MSG))}" target="_blank" rel="noopener">{t("RSVP on WhatsApp", "RSVP op WhatsApp")}</a>
 </section>
 <p class="next-artist">{t("Next artist", "Volgende kunstenaar")}: <a class="link" href="{a["other"]}.html">{e(other["name"])}</a></p>
 </main>
@@ -545,11 +587,11 @@ def page_artist(path):
 def page_visit(path):
     h = head(path,
              t(f"Visit | {NAME}, Loskop Valley", f"Besoek | {NAME}, Loskopvallei"),
-             t("Find Aloe House Art Gallery at De Wagendrift Boerdery in the Loskop Valley near Groblersdal. Watch for the sign at the Olifants River bridge. Opening soon.",
-               "Vind Aloe House Art Gallery by De Wagendrift Boerdery in die Loskopvallei naby Groblersdal. Hou die bord by die Olifantsrivierbrug dop. Binnekort oop."),
+             t("Find Aloe House Art Gallery at De Wagendrift Boerdery in the Loskop Valley near Groblersdal. Official opening Saturday 5 December 2026, 16:00 to 21:00.",
+               "Vind Aloe House Art Gallery by De Wagendrift Boerdery in die Loskopvallei naby Groblersdal. Amptelike opening Saterdag 5 Desember 2026, 16:00 tot 21:00."),
              og="visit", ld=gallery_ld())
     opts = [("Visiting the gallery", "&rsquo;n Besoek aan die galery"), ("A work in the collection", "&rsquo;n Werk in die versameling"),
-            ("The Kranspoort Kunsuitstalling", "Die Kranspoort Kunsuitstalling"), ("Showing my work at Aloe House", "Om my werk by Aloe House uit te stal"),
+            ("RSVP for the official opening", "RSVP vir die amptelike opening"), ("Showing my work at Aloe House", "Om my werk by Aloe House uit te stal"),
             ("Something else", "Iets anders")]
     options = "".join(f"<option>{t(*o)}</option>" for o in opts)
     return h + header("visit", path) + f"""<main id="main" class="page">
@@ -568,7 +610,8 @@ def page_visit(path):
     <dl class="facts">
       <div><dt>{t("Address", "Adres")}</dt><dd>{t("De Wagendrift Boerdery, Loskop Valley, Groblersdal, South Africa", "De Wagendrift Boerdery, Loskopvallei, Groblersdal, Suid-Afrika")}</dd></div>
       <div><dt>{t("Phone and WhatsApp", "Telefoon en WhatsApp")}</dt><dd><a href="tel:{PHONE_INTL}">{PHONE_LOCAL}</a></dd></div>
-      <div><dt>{t("Opening", "Opening")}</dt><dd>{t(f'Opening soon. The date and hours will be announced on <a href="{FB}" target="_blank" rel="noopener">our Facebook page</a>.', f'Binnekort oop. Die datum en ure word op <a href="{FB}" target="_blank" rel="noopener">ons Facebook-blad</a> aangekondig.')}</dd></div>
+      <div><dt>{t("Official opening", "Amptelike opening")}</dt><dd>{t("Saturday 5 December 2026, 16:00 to 21:00. RSVP by 1 December.", "Saterdag 5 Desember 2026, 16:00 tot 21:00. RSVP teen 1 Desember.")}</dd></div>
+      <div><dt>{t("Opening hours", "Openingsure")}</dt><dd>{t(f'Regular opening hours will be announced on <a href="{FB}" target="_blank" rel="noopener">our Facebook page</a>.', f'Gewone openingsure word op <a href="{FB}" target="_blank" rel="noopener">ons Facebook-blad</a> aangekondig.')}</dd></div>
     </dl>
     <div class="cta-row">
       <a class="btn" href="{MAPS}" target="_blank" rel="noopener">{icon("navigation-arrow")}{t("Open in Google Maps", "Maak oop in Google Maps")}</a>

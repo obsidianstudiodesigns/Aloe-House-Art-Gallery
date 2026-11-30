@@ -16,7 +16,7 @@ Static site on GitHub Pages from `main`. The Python tools only run on your machi
 The artwork titles are descriptive working titles until the artists confirm their own.
 
 ## Words
-Every page is written in English and Afrikaans in `tools/build.py` through `t("English", "Afrikaans")`. The Afrikaans pages are built into `af/`. Phone, WhatsApp, Facebook and map links are constants at the top of the file. Remove the Kranspoort sections when the exhibition has passed.
+Every page is written in English and Afrikaans in `tools/build.py` through `t("English", "Afrikaans")`. The Afrikaans pages are built into `af/`. Phone, WhatsApp, Facebook and map links are constants at the top of the file. The official opening (5 December 2026) is in page_home(), page_artist() and page_visit(), with an Event in the structured data and opening.ics for calendars. Elements with data-until hide themselves after that time, but remove them from build.py when convenient. Exact location: LAT, LNG in build.py, from the invitation QR code.
 
 ## Other images
 `tools/make-images.py` (logo, favicons, the illustrated room behind the hero painting) and `tools/make-og.py` (WhatsApp and social previews in both languages) need the originals in `_source/`.

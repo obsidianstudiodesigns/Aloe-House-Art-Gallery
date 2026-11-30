@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Aloe House Art Gallery//Opening//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:opening-2026-12-05@aloehouseartgallery.co.za
+DTSTAMP:20261130T080000Z
+DTSTART:20261205T140000Z
+DTEND:20261205T190000Z
+SUMMARY:Aloe House Art Gallery: amptelike opening / official opening
+DESCRIPTION:Amptelike opening van Aloe House Art Gallery met Lizette Nel en Jeanne H Barnes. RSVP teen 1 Desember 2026 op WhatsApp: 083 798 2734. https://www.aloehouseartgallery.co.za/
+LOCATION:De Wagendrift Boerdery\, Loskopdam\, Groblersdal\, South Africa
+GEO:-25.388250;29.390676
+URL:https://www.aloehouseartgallery.co.za/
+END:VEVENT
+END:VCALENDAR

@@ -1,6 +1,15 @@
 (function () {
   'use strict';
 
+  /* Event content shows until its end time, then makes way for what replaces it. */
+  var now = Date.now();
+  document.querySelectorAll('[data-until]').forEach(function (el) {
+    if (now > Date.parse(el.dataset.until)) el.hidden = true;
+  });
+  document.querySelectorAll('[data-after]').forEach(function (el) {
+    if (now > Date.parse(el.dataset.after)) el.hidden = false;
+  });
+
   /* Header turns solid once you leave the top of the page. */
   var head = document.querySelector('.site-head');
   var sentinel = document.querySelector('.top-sentinel');

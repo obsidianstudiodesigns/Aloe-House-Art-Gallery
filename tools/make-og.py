@@ -11,8 +11,8 @@ CHROME = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
 
 P, B, T, G, H, J, S = "works/lizette-portrait-720.webp", "works/jeanne-bushbabies-720.webp", "works/jeanne-tomatoes-720.webp", "works/lizette-goat-720.webp", "photos/gallery-building-900.webp", "works/lizette-graphite-720.webp", "works/jeanne-hippos-720.webp"
 CARDS = {
-    "home": (P, .704, "gilt", "Aloe House Art Gallery", "Where nature meets art", "Original art and local talent in the Loskop Valley"),
-    "home-af": (P, .704, "gilt", "Aloe House Art Gallery", "Waar natuur en kuns ontmoet", "Oorspronklike kuns en plaaslike talent in die Loskopvallei"),
+    "home": (P, .704, "gilt", "Aloe House Art Gallery", "Where nature meets art", "Official opening: Saturday 5 December 2026"),
+    "home-af": (P, .704, "gilt", "Aloe House Art Gallery", "Waar natuur en kuns ontmoet", "Amptelike opening: Saterdag 5 Desember 2026"),
     "collection": (B, 1.0, "gilt", "The collection", "Aloe House Art Gallery", "Original work by Lizette Nel and Jeanne H Barnes"),
     "collection-af": (B, 1.0, "gilt", "Die versameling", "Aloe House Art Gallery", "Oorspronklike werk deur Lizette Nel en Jeanne H Barnes"),
     "lizette-nel": (G, 1.0, "gilt", "Lizette Nel", "Mixed media and fine art", "Artist at Aloe House Art Gallery"),

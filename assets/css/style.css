@@ -297,6 +297,19 @@ html[lang="af-ZA"] .hero h1 { --h1-k: 7.4; }
 .exhibit__when { color: var(--gold); font-weight: 600; margin-bottom: 12px; font-size: 1.125rem; }
 .exhibit h2 { font-size: clamp(2.2rem, 4.6vw, 4.4rem); margin-bottom: clamp(20px, 2.6vw, 34px); }
 
+/* Opening invitation */
+.opening { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(36px, 6vw, 96px); align-items: center; padding: clamp(70px, 9vw, 140px) var(--gutter); }
+.opening__when { color: var(--gold); font-weight: 600; font-size: 1.125rem; margin-bottom: 12px; }
+.opening h2 { font-size: clamp(2.2rem, 4.6vw, 4.2rem); margin-bottom: 18px; }
+.opening__copy > p:not(.opening__when):not(.opening__more) { max-width: 54ch; color: #e0e3d3; }
+.opening__facts { display: grid; grid-template-columns: repeat(3, minmax(0, auto)); justify-content: start; gap: 14px clamp(24px, 3vw, 48px); margin: 26px 0 30px; }
+.opening__facts dt { color: var(--gold); font-weight: 700; font-size: .9375rem; }
+.opening__facts dd { margin: 2px 0 0; font-size: 1.0625rem; }
+.opening__more { margin-top: 14px; }
+.opening__card { display: block; max-width: 420px; justify-self: center; width: 100%; transform: rotate(1.2deg); transition: transform .35s var(--ease); }
+.opening__card:hover { transform: rotate(0deg) translateY(-3px); }
+.opening__card .frame { cursor: pointer; }
+
 /* Visit band */
 .visit-band { position: relative; }
 .visit-band__img { width: 100%; height: clamp(560px, 60vw, 900px); object-fit: cover; object-position: 50% 8%; }
@@ -513,6 +526,9 @@ html[lang="af-ZA"] .hero h1 { --h1-k: 7.4; }
   .artists__grid { grid-template-columns: 1fr; gap: 60px; }
   .artist--b { margin-top: 0; }
   .artist__media { margin-bottom: 56px; }
+  .opening { grid-template-columns: 1fr; gap: 40px; padding-block: 56px 64px; }
+  .opening__facts { grid-template-columns: 1fr 1fr; }
+  .opening__card { max-width: 340px; }
   .exhibit { min-height: 84svh; }
   .exhibit::after { background: linear-gradient(to top, rgba(10, 22, 15, .97) 0%, rgba(10, 22, 15, .86) 40%, rgba(10, 22, 15, .02) 66%); }
   .exhibit__img { object-position: 62% 0; height: 74%; }
